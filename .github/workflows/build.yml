@@ -1,0 +1,21 @@
+name: Build VST3 Plugin
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build VST3
+        run: cmake --build build --config Release
+
+      - name: Upload VST3 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Audio2MidiPoly-VST3
+          path: build/Audio2MidiPoly_artefacts/Release/VST3/Audio2MidiPoly.vst3
